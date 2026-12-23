@@ -498,7 +498,8 @@
     if (!mv) return;
     const desktop = window.matchMedia('(min-width: 900px)');
     const setOrbit = () => {
-      mv.cameraOrbit = desktop.matches ? '40deg 72deg 92%' : '40deg 72deg 95%';
+      // Lower camera angle + roomier radius keeps the tires inside the frame at every rotation angle.
+      mv.cameraOrbit = desktop.matches ? '40deg 79deg 96%' : '40deg 79deg 98%';
     };
     setOrbit();
     if (desktop.addEventListener) desktop.addEventListener('change', setOrbit);
