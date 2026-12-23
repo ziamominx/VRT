@@ -592,6 +592,12 @@ section{ position:relative; }
   background:radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.10), transparent 72%);
   filter:blur(10px); pointer-events:none;
 }
+/* Desktop: give the ARJUNA 3D stage more room so the model reads larger */
+@media (min-width:900px){
+  .car-wrap{ width:min(1440px, 94vw); }
+  .car-model{ height:clamp(440px, 62vh, 720px); }
+  .car-wrap::before{ width:min(70%, 1000px); }
+}
 .car-line{
   fill:none; stroke:var(--off); stroke-width:1.1;
   stroke-dasharray:2600; stroke-dashoffset:2600;

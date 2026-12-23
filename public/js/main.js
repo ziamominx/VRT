@@ -491,6 +491,21 @@
   }
 
   /* ------------------------------------------------------------------
+     10b. 3D stage — zoom the ARJUNA model in on desktop screens
+  ------------------------------------------------------------------ */
+  function initModelViewer() {
+    const mv = $('.car-model');
+    if (!mv) return;
+    const desktop = window.matchMedia('(min-width: 900px)');
+    const setOrbit = () => {
+      mv.cameraOrbit = desktop.matches ? '40deg 72deg 92%' : '40deg 72deg 95%';
+    };
+    setOrbit();
+    if (desktop.addEventListener) desktop.addEventListener('change', setOrbit);
+    else if (desktop.addListener) desktop.addListener(setOrbit);
+  }
+
+  /* ------------------------------------------------------------------
      11. Init
   ------------------------------------------------------------------ */
   function init() {
@@ -506,6 +521,7 @@
     headerState(0);
     initCursor();
     initMagnetic();
+    initModelViewer();
     scrollLoop();
   }
 
