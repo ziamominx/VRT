@@ -210,7 +210,7 @@ img,svg{ display:block; }
 }
 body.revealed .site-header{
   opacity:1; visibility:visible;
-  transition:opacity .6s ease .35s, visibility 0s;
+  transition:opacity .6s ease .35s, visibility 0s, padding .3s ease, background-color .3s ease, border-color .3s ease;
 }
 
 /* --------------------------------------------------------------------------
@@ -221,13 +221,19 @@ body.revealed .site-header{
   display:flex; align-items:center; justify-content:space-between;
   padding:28px 5vw;
   z-index:500;
-  transition:padding .3s ease;
+  border-bottom:1px solid transparent;
+  background:rgba(8,8,10,0);
+  transition:padding .3s ease, background-color .3s ease, border-color .3s ease;
 }
-/* Blend only the text layer — the PCE crest keeps its true brand colors. */
-.site-header .logo-text,
-.site-header nav.main-nav,
-.site-header .nav-toggle{ mix-blend-mode:difference; }
-.site-header.scrolled{ padding:16px 5vw; }
+/* When scrolled, the header gets a solid dark bar instead of a blend mode
+   (mix-blend-mode caused flicker and color glitches while scrolling). */
+.site-header.scrolled{
+  padding:16px 5vw;
+  background:rgba(8,8,10,0.9);
+  border-bottom-color:var(--line);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
 
 .logo{
   display:inline-flex; align-items:center; gap:12px;
