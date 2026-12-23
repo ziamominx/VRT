@@ -1052,9 +1052,19 @@ html.smooth .scroll-spacer{ display:block; }
 @media (max-width:900px){ .gallery-grid{ grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:560px){ .gallery-grid{ grid-template-columns:1fr; } }
 
-/* Brand band above the footer */
-.brand-band{ line-height:0; border-top:1px solid var(--line); }
+/* Brand band — section divider + above the footer */
+.brand-band{ line-height:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .brand-band img{ display:block; width:100%; height:auto; }
+
+/* Red phoenix mark in the home closing CTA */
+.cta{ position:relative; overflow:hidden; }
+.cta-phoenix{
+  position:absolute; left:4vw; top:50%; transform:translateY(-50%);
+  width:clamp(150px, 17vw, 260px); opacity:.5; pointer-events:none;
+  mix-blend-mode:screen; user-select:none;
+}
+.cta > *:not(.cta-phoenix){ position:relative; z-index:1; }
+@media (max-width:900px){ .cta-phoenix{ display:none; } }
 
 /* --------------------------------------------------------------------------
    Events page — BAJA SAEINDIA 2027 format + ATVC 2026
