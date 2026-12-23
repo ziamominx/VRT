@@ -986,6 +986,12 @@ html.smooth .scroll-spacer{ display:block; }
 .stat-num--crest img{ width:clamp(44px,4.6vw,60px); height:auto; display:block; }
 .stat-num--crest span{ display:block; }
 
+/* Hero tagline under the main heading */
+.hero-tag{
+  font-size:clamp(11px, 1.3vw, 14px); letter-spacing:.3em; text-transform:uppercase;
+  color:var(--accent); margin-top:18px;
+}
+
 /* --------------------------------------------------------------------------
    Achievements timeline (About page)
    -------------------------------------------------------------------------- */

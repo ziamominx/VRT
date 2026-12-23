@@ -426,6 +426,8 @@
       { t: '10 DEPARTMENTS', b: true },
       { t: 'ALL-TERRAIN VEHICLES' },
       { t: 'THINK IT. BUILD IT. RACE IT.', mk: true },
+      { t: 'BUILT BY STUDENTS. DRIVEN BY PASSION.', mk: true },
+      { t: 'ENGINEERING · INNOVATION · PERFORMANCE' },
       { t: 'REGISTRATION OPEN 2026–27', b: true }
     ];
 
