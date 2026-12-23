@@ -995,7 +995,12 @@ html.smooth .scroll-spacer{ display:block; }
 /* --------------------------------------------------------------------------
    Achievements timeline (About page)
    -------------------------------------------------------------------------- */
-.achievements{ padding:110px 5vw; border-bottom:1px solid var(--line); }
+.achievements{ padding:110px 5vw; border-bottom:1px solid var(--line); position:relative; overflow:hidden; }
+.ach-phoenix{
+  position:absolute; right:-30px; top:48px; width:clamp(200px, 27vw, 400px);
+  opacity:.55; pointer-events:none; mix-blend-mode:screen; user-select:none;
+}
+.achievements .sec-head, .achievements .timeline, .achievements .tl-note{ position:relative; z-index:1; }
 .timeline{
   display:grid; grid-template-columns:repeat(2, 1fr);
   border-top:1px solid var(--line); margin-top:44px;
@@ -1018,6 +1023,10 @@ html.smooth .scroll-spacer{ display:block; }
   .timeline{ grid-template-columns:1fr; }
   .tl-item{ border-right:none; gap:18px; padding:22px 18px; }
 }
+
+/* Brand band above the footer */
+.brand-band{ line-height:0; border-top:1px solid var(--line); }
+.brand-band img{ display:block; width:100%; height:auto; }
 
 /* --------------------------------------------------------------------------
    Events page — BAJA SAEINDIA 2027 format + ATVC 2026
