@@ -1024,6 +1024,13 @@ html.smooth .scroll-spacer{ display:block; }
   .tl-item{ border-right:none; gap:18px; padding:22px 18px; }
 }
 
+/* About page — institution block */
+.institution{ padding-top:110px; }
+.institution-frame{ align-items:center; }
+.inst-logo{ background:#fff; padding:22px 28px; flex-shrink:0; max-width:100%; }
+.inst-logo img{ display:block; height:76px; width:auto; max-width:100%; }
+@media (max-width:560px){ .inst-logo img{ height:52px; } }
+
 /* Gallery grid */
 .gallery-sec{ padding:110px 5vw; border-bottom:1px solid var(--line); }
 .gallery-grid{
