@@ -168,10 +168,14 @@
   <section class="stage" id="stage" data-draw>
     <div class="stage-grid"></div>
     <div class="car-wrap" data-parallax="0.06">
-      <!-- Real ARJUNA 3D model, converted from the team's custom .blend file.
-           Drag to rotate. Poster image shows while the model loads. -->
+      <!-- ARJUNA poster shows first on every device. The 3D model loads right
+           away on desktop. On phones and tablets it loads only when the
+           "View 3D model" button is tapped, so the page stays fast. -->
+      <img class="car-poster" src="public/images/arjuna-poster.webp"
+        alt="ARJUNA — Vanguard Racing Team all-terrain vehicle"
+        loading="lazy" decoding="async">
       <model-viewer class="car-model"
-        src="public/models/arjuna.glb"
+        data-src="public/models/arjuna.glb"
         poster="public/images/arjuna-poster.webp"
         alt="ARJUNA — Vanguard Racing Team all-terrain vehicle"
         camera-controls disable-pan disable-zoom touch-action="pan-y"
@@ -180,6 +184,7 @@
         environment-image="neutral" exposure="1.45" tone-mapping="aces" shadow-intensity="0"
         interaction-prompt="none">
       </model-viewer>
+      <button class="car-3d-btn" id="car3dBtn" type="button">View 3D model</button>
       <div class="stat-tag" style="top:6%; left:2%;"><span class="dash"></span> <b>ARJUNA</b>&nbsp;current build</div>
       <div class="stat-tag" style="top:2%; right:2%; text-align:right; flex-direction:row-reverse;"><span class="dash"></span> <b>SAE BAJA</b>&nbsp;all-terrain</div>
       <div class="stat-tag" style="bottom:2%; left:4%;"><span class="dash"></span> <img class="pce-in pce-in--xs" src="views/pce-crest.png" alt="" aria-hidden="true"> <b>PCE</b>&nbsp;official team</div>
@@ -315,7 +320,7 @@
 
   <!-- BRAND BAND DIVIDER -->
   <div class="brand-band" aria-hidden="true">
-    <img src="public/images/vrt-banner.jpg" alt="">
+    <img src="public/images/vrt-banner.jpg" alt="" loading="lazy" decoding="async">
   </div>
 
   <!-- ============================================================
@@ -390,7 +395,7 @@
        12. CLOSING CTA — become a Vanguard
        ============================================================ -->
   <section class="cta" id="cta" data-reveal>
-    <img class="cta-phoenix" src="public/images/vrt-phoenix-red.png" alt="" aria-hidden="true">
+    <img class="cta-phoenix" src="public/images/vrt-phoenix-red.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <h2 class="grit">BECOME A <span class="out">VANGUARD</span></h2>
     <p>Build the future. Race with passion. Registration for Recruitment 2026–27 is open across all 10 departments.</p>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSeAapR3twOuhaHGbitiPHfYWnWaaEMR0y3-YcU6i_iXXn2q8g/viewform?usp=header" class="btn primary" data-mag data-magnetic target="_blank" rel="noopener">Register now</a>
@@ -422,7 +427,7 @@
      ============================================================ -->
 <!-- BRAND BAND -->
 <div class="brand-band" aria-hidden="true">
-  <img src="public/images/vrt-banner.jpg" alt="">
+  <img src="public/images/vrt-banner.jpg" alt="" loading="lazy" decoding="async">
 </div>
 
 <footer class="site-footer">
@@ -477,7 +482,6 @@
 <!-- Native scroll spacer — active only while smooth scroll is running -->
 <div class="scroll-spacer" id="scrollSpacer" aria-hidden="true"></div>
 
-<script type="module" src="public/js/vendor/model-viewer.min.js"></script>
 <script src="public/js/main.js"></script>
 </body>
 </html>

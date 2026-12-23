@@ -143,6 +143,10 @@ img,svg{ display:block; }
   .cur-dot,.cur-ring,.cur-label{ display:none; }
   html,body{ cursor:auto; }
 }
+/* Phones/tablets: skip the header blur (slow on mobile GPUs) */
+@media (pointer:coarse), (max-width:899px){
+  .site-header.scrolled{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(8,8,10,0.97); }
+}
 
 /* --------------------------------------------------------------------------
    03. Preloader — full-screen, draws the logo, counts to 100, upward wipe
@@ -585,11 +589,33 @@ section{ position:relative; }
 .car-wrap svg{ width:100%; height:auto; display:block; }
 .car-model{
   width:100%; height:clamp(300px, 50vh, 560px);
-  display:block; background:transparent; outline:none;
+  display:none; background:transparent; outline:none;
   filter:brightness(1.15);
   --poster-color:transparent;
   --progress-bar-color:rgba(255,30,30,0.7);
   --progress-bar-height:2px;
+}
+.car-poster{
+  width:100%; height:clamp(300px, 50vh, 560px);
+  display:block; object-fit:contain;
+  filter:brightness(1.15);
+}
+.car-wrap.model-on .car-model{ display:block; }
+.car-wrap.model-on .car-poster{ display:none; }
+/* Tap-to-load button for phones/tablets; hidden on desktop */
+.car-3d-btn{
+  position:absolute; left:50%; bottom:13%; transform:translateX(-50%);
+  z-index:3; display:none; align-items:center; gap:8px;
+  border:1px solid rgba(255,30,30,0.7); background:rgba(8,8,10,0.78);
+  color:var(--off); font-family:'Space Grotesk', sans-serif;
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  padding:11px 18px; cursor:pointer;
+}
+.car-3d-btn::before{ content:"↻"; color:var(--accent); font-size:13px; }
+.car-wrap:not(.model-on) .car-3d-btn{ display:inline-flex; }
+.car-3d-btn[disabled]{ opacity:.6; }
+@media (min-width:900px) and (pointer:fine){
+  .car-wrap:not(.model-on) .car-3d-btn{ display:none; }
 }
 .car-wrap::before{
   content:""; position:absolute; left:50%; bottom:10%;
@@ -602,7 +628,7 @@ section{ position:relative; }
 @media (min-width:900px){
   .stage{ min-height:0; padding:44px 5vw 64px; }
   .car-wrap{ width:min(1440px, 94vw); }
-  .car-model{ height:clamp(440px, 62vh, 720px); }
+  .car-model, .car-poster{ height:clamp(440px, 62vh, 720px); }
   .car-wrap::before{ width:min(70%, 1000px); }
 }
 .car-line{
@@ -623,6 +649,12 @@ section{ position:relative; }
 .stage.in .stat-tag, [data-draw].in .stat-tag{ opacity:1; transform:translateY(0); }
 .stat-tag .dash{ width:24px; height:1px; background:var(--accent); }
 .stat-tag b{ color:var(--off); font-family:'Unbounded'; font-size:15px; font-weight:600; }
+/* Phones: smaller tags so the four corner labels do not overlap */
+@media (max-width:600px){
+  .stat-tag{ font-size:9px; gap:5px; white-space:nowrap; }
+  .stat-tag .dash{ width:10px; }
+  .stat-tag b{ font-size:10px; }
+}
 
 /* --------------------------------------------------------------------------
    10. Lineup — model card grid (bordered, hover glow, index + spec corners)

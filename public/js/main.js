@@ -28,6 +28,9 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer  = window.matchMedia('(pointer: fine)').matches;
+  // Touch devices (phones/tablets) use fast native scrolling instead of the
+  // custom virtual scroll, which lagged a lot on mobile.
+  const touchDevice  = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
   const debounce = (fn, wait) => {
@@ -66,7 +69,7 @@
 
     let seenThisSession = false;
     try { seenThisSession = sessionStorage.getItem('furia_preloaded') === '1'; } catch (e) { /* storage blocked */ }
-    const short = seenThisSession;
+    const short = seenThisSession || touchDevice; // quick preloader on phones
 
     const pctEl  = $('#preloaderPct');
     const fillEl = $('#preloaderFill');
@@ -156,7 +159,8 @@
   let tween = null;   // active anchor tween { from, to, t0, dur }
 
   function setupSmooth() {
-    if (reduceMotion) return;
+    // Native scroll on phones/tablets and on narrow windows.
+    if (reduceMotion || touchDevice || window.innerWidth < 900) return;
     wrap = $('#scrollWrap');
     spacer = $('#scrollSpacer');
     if (!wrap || !spacer) return;
@@ -186,22 +190,21 @@
   function cancelTween() { tween = null; }
 
   function scrollLoop() {
-    if (smoothOn) {
-      if (tween) {
-        const p = clamp((performance.now() - tween.t0) / tween.dur, 0, 1);
-        current = tween.from + (tween.to - tween.from) * easeInOutCubic(p);
-        window.scrollTo(0, current);          // keep the native scrollbar in sync
-        target = current;                      // don't fight our own scroll event
-        if (p >= 1) tween = null;
-      } else {
-        target = window.scrollY;
-        current += (target - current) * 0.085; // inertial lerp
-        if (Math.abs(target - current) < 0.05) current = target;
-      }
-      wrap.style.transform = 'translate3d(0,' + (-current) + 'px,0)';
-      parallax(current);
-      headerState(current);
+    if (!smoothOn) return; // nothing to drive when native scroll is used
+    if (tween) {
+      const p = clamp((performance.now() - tween.t0) / tween.dur, 0, 1);
+      current = tween.from + (tween.to - tween.from) * easeInOutCubic(p);
+      window.scrollTo(0, current);          // keep the native scrollbar in sync
+      target = current;                      // don't fight our own scroll event
+      if (p >= 1) tween = null;
+    } else {
+      target = window.scrollY;
+      current += (target - current) * 0.085; // inertial lerp
+      if (Math.abs(target - current) < 0.05) current = target;
     }
+    wrap.style.transform = 'translate3d(0,' + (-current) + 'px,0)';
+    parallax(current);
+    headerState(current);
     requestAnimationFrame(scrollLoop);
   }
 
@@ -491,19 +494,91 @@
   }
 
   /* ------------------------------------------------------------------
-     10b. 3D stage — zoom the ARJUNA model in on desktop screens
+     10b. 3D stage — ARJUNA model
+     - Desktop: loads the viewer script and model right away.
+     - Phones/tablets: shows the poster first; the model loads only when
+       the "View 3D model" button is tapped (saves ~13 MB of download).
+     - Auto-rotate pauses while the stage is off screen.
   ------------------------------------------------------------------ */
   function initModelViewer() {
     const mv = $('.car-model');
-    if (!mv) return;
+    const wrapEl = $('.car-wrap');
+    const btn = $('#car3dBtn');
+    if (!mv || !wrapEl) return;
+
     const desktop = window.matchMedia('(min-width: 900px)');
+    const lite = window.matchMedia('(pointer: coarse), (max-width: 899px)').matches;
     const setOrbit = () => {
       // Lower camera angle + roomier radius keeps the tires inside the frame at every rotation angle.
       mv.cameraOrbit = desktop.matches ? '40deg 79deg 96%' : '40deg 79deg 98%';
     };
-    setOrbit();
-    if (desktop.addEventListener) desktop.addEventListener('change', setOrbit);
-    else if (desktop.addListener) desktop.addListener(setOrbit);
+
+    let loaded = false;
+    let viewerReady = false;
+
+    const pauseOffscreen = () => {
+      if (!('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!viewerReady) return;
+          if (en.isIntersecting) mv.setAttribute('auto-rotate', '');
+          else mv.removeAttribute('auto-rotate');
+        });
+      }, { threshold: 0.05 });
+      io.observe(wrapEl);
+    };
+
+    const loadViewer = () => {
+      if (viewerReady) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const done = () => {
+          if (viewerReady) return resolve();
+          if (!window.customElements) return reject(new Error('no custom elements'));
+          customElements.whenDefined('model-viewer').then(() => {
+            viewerReady = true;
+            resolve();
+          });
+        };
+        if (window.customElements && customElements.get('model-viewer')) return done();
+        const s = doc.createElement('script');
+        s.type = 'module';
+        s.src = 'public/js/vendor/model-viewer.min.js';
+        s.onload = done;
+        s.onerror = () => reject(new Error('viewer script failed'));
+        doc.head.appendChild(s);
+      });
+    };
+
+    const startModel = () => {
+      if (loaded) return;
+      loaded = true;
+      loadViewer().then(() => {
+        wrapEl.classList.add('model-on');
+        mv.src = mv.getAttribute('data-src') || 'public/models/arjuna.glb';
+        setOrbit();
+        if (desktop.addEventListener) desktop.addEventListener('change', setOrbit);
+        else if (desktop.addListener) desktop.addListener(setOrbit);
+        pauseOffscreen();
+      }).catch(() => {
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = '3D view not available';
+        }
+      });
+    };
+
+    if (!lite) {
+      startModel();
+      return;
+    }
+
+    // Phones/tablets: wait for a tap so the big model file does not slow the page.
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      btn.textContent = 'Loading 3D…';
+      startModel();
+    }, { once: true });
   }
 
   /* ------------------------------------------------------------------
@@ -512,7 +587,13 @@
   function init() {
     initPreloader();
     setupSmooth();
-    initParallax();
+    if (smoothOn) {
+      initParallax();
+    } else {
+      // Native scroll path (phones/tablets, reduced motion): update the header
+      // from the real scroll position, with no per-frame loop running.
+      window.addEventListener('scroll', () => headerState(window.scrollY), { passive: true });
+    }
     initReveal();
     initCounters();
     buildTicker();
@@ -523,7 +604,7 @@
     initCursor();
     initMagnetic();
     initModelViewer();
-    scrollLoop();
+    if (smoothOn) scrollLoop();
   }
 
   if (doc.readyState === 'loading') {
