@@ -897,7 +897,7 @@ section{ position:relative; }
   color:var(--accent); font-size:15px;
 }
 .contact-strip .lbl{ display:block; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); }
-.contact-strip .val{ display:block; font-size:14px; letter-spacing:.04em; margin-top:4px; color:var(--off); }
+.contact-strip .val{ display:block; font-size:14px; letter-spacing:.04em; margin-top:4px; color:var(--off); overflow-wrap:anywhere; }
 
 /* Vanguard atmosphere: distressed headline grit, corner brackets, streaks */
 .grit{ position:relative; }
