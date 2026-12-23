@@ -577,6 +577,21 @@ section{ position:relative; }
 }
 .car-wrap{ width:min(1100px, 92vw); position:relative; will-change:transform; }
 .car-wrap svg{ width:100%; height:auto; display:block; }
+.car-model{
+  width:100%; height:clamp(300px, 50vh, 560px);
+  display:block; background:transparent; outline:none;
+  filter:brightness(1.15);
+  --poster-color:transparent;
+  --progress-bar-color:rgba(255,30,30,0.7);
+  --progress-bar-height:2px;
+}
+.car-wrap::before{
+  content:""; position:absolute; left:50%; bottom:10%;
+  width:min(74%, 760px); height:20%;
+  transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.10), transparent 72%);
+  filter:blur(10px); pointer-events:none;
+}
 .car-line{
   fill:none; stroke:var(--off); stroke-width:1.1;
   stroke-dasharray:2600; stroke-dashoffset:2600;

@@ -21,7 +21,8 @@ const MIME = {
   '.webm': 'video/webm',
   '.ico': 'image/x-icon',
   '.json': 'application/json',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
+  '.glb': 'model/gltf-binary'
 };
 
 http.createServer((req, res) => {

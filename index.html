@@ -167,51 +167,18 @@
   <section class="stage" id="stage" data-draw>
     <div class="stage-grid"></div>
     <div class="car-wrap" data-parallax="0.06">
-      <!-- Line drawing of the off-road buggy. REPLACE with real
-           ARJUNA photography when uploaded to /public/images/. -->
-      <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" aria-label="ARJUNA — Vanguard all-terrain vehicle silhouette">
-        <!-- ground -->
-        <path class="car-line" d="M30,362 L870,362"/>
-        <!-- rear wheel -->
-        <circle class="car-line" cx="650" cy="330" r="55"/>
-        <circle class="car-line" cx="650" cy="330" r="44"/>
-        <circle class="car-line" cx="650" cy="330" r="13"/>
-        <path class="car-line" d="M705,330 L694,330 M689,369 L675,361 M650,385 L650,374 M611,369 L619,361 M595,330 L606,330 M611,291 L619,299 M650,275 L650,286 M689,291 L675,299"/>
-        <!-- front wheel -->
-        <circle class="car-line" cx="240" cy="330" r="55"/>
-        <circle class="car-line" cx="240" cy="330" r="44"/>
-        <circle class="car-line" cx="240" cy="330" r="13"/>
-        <path class="car-line" d="M295,330 L284,330 M279,369 L265,361 M240,385 L240,374 M201,369 L209,361 M185,330 L196,330 M201,291 L209,299 M240,275 L240,286 M279,291 L265,299"/>
-        <!-- chassis tub (fill) -->
-        <path class="car-fill" d="M170,300 L240,265 L660,265 L730,300 Z"/>
-        <!-- chassis rails + struts -->
-        <path class="car-line" d="M170,300 L730,300"/>
-        <path class="car-line" d="M240,265 L660,265"/>
-        <path class="car-line" d="M200,300 L200,265 M300,265 L300,300 M400,265 L400,300 M500,265 L500,300 M600,265 L600,300"/>
-        <!-- roll cage -->
-        <path class="car-line" d="M280,265 L280,205 L330,168"/>
-        <path class="car-line" d="M330,168 L455,168"/>
-        <path class="car-line" d="M455,168 L472,205 L472,265"/>
-        <path class="car-line" d="M280,205 L455,168"/>
-        <path class="car-line" d="M330,168 L472,205"/>
-        <!-- light bar -->
-        <path class="car-line" d="M268,265 L250,265"/>
-        <!-- spare tire on rear rack -->
-        <circle class="car-line" cx="700" cy="232" r="26"/>
-        <circle class="car-line" cx="700" cy="232" r="12"/>
-        <path class="car-line" d="M730,300 L730,240 L700,232"/>
-        <!-- front suspension -->
-        <path class="car-line" d="M215,285 L178,318"/>
-        <path class="car-line" d="M232,300 L202,332"/>
-        <path class="car-line" d="M178,318 L202,332"/>
-        <path class="car-line" d="M245,265 L250,238 L264,238"/>
-        <path class="car-line" d="M250,238 L198,322"/>
-        <!-- rear suspension -->
-        <path class="car-line" d="M560,300 L622,334"/>
-        <path class="car-line" d="M560,265 L620,330"/>
-        <path class="car-line" d="M700,300 L680,332"/>
-        <path class="car-line" d="M690,285 L664,318"/>
-      </svg>
+      <!-- Real ARJUNA 3D model, converted from the team's custom .blend file.
+           Drag to rotate. Poster image shows while the model loads. -->
+      <model-viewer class="car-model"
+        src="public/models/arjuna.glb"
+        poster="public/images/arjuna-poster.webp"
+        alt="ARJUNA — Vanguard Racing Team all-terrain vehicle"
+        camera-controls disable-pan disable-zoom touch-action="pan-y"
+        camera-orbit="40deg 72deg 95%" field-of-view="32deg"
+        auto-rotate rotation-per-second="14deg" auto-rotate-delay="800"
+        environment-image="neutral" exposure="1.45" tone-mapping="aces" shadow-intensity="0"
+        interaction-prompt="none">
+      </model-viewer>
       <div class="stat-tag" style="top:6%; left:2%;"><span class="dash"></span> <b>ARJUNA</b>&nbsp;current build</div>
       <div class="stat-tag" style="top:2%; right:2%; text-align:right; flex-direction:row-reverse;"><span class="dash"></span> <b>SAE BAJA</b>&nbsp;all-terrain</div>
       <div class="stat-tag" style="bottom:2%; left:4%;"><span class="dash"></span> <img class="pce-in pce-in--xs" src="views/pce-crest.png" alt="" aria-hidden="true"> <b>PCE</b>&nbsp;official team</div>
@@ -498,6 +465,7 @@
 <!-- Native scroll spacer — active only while smooth scroll is running -->
 <div class="scroll-spacer" id="scrollSpacer" aria-hidden="true"></div>
 
+<script type="module" src="public/js/vendor/model-viewer.min.js"></script>
 <script src="public/js/main.js"></script>
 </body>
 </html>
