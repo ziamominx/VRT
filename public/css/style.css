@@ -1060,7 +1060,14 @@ html.smooth .scroll-spacer{ display:block; }
    Events page — BAJA SAEINDIA 2027 format + ATVC 2026
    -------------------------------------------------------------------------- */
 .event-split{ padding:110px 5vw; border-bottom:1px solid var(--line); }
-.event-cols{ display:grid; grid-template-columns:repeat(2, 1fr); gap:28px; margin-top:44px; }
+.event-cols{ display:grid; grid-template-columns:repeat(2, 1fr); gap:28px; margin-top:28px; }
+.phases{ display:flex; flex-wrap:wrap; gap:14px; margin-top:36px; }
+.phase{
+  display:flex; align-items:center; gap:14px;
+  border:1px solid var(--line); padding:14px 20px; background:var(--panel);
+}
+.phase-num{ font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); }
+.phase b{ font-family:'Unbounded'; font-weight:600; font-size:14px; }
 .event-box{ border:1px solid var(--line); padding:34px 30px; background:var(--panel); }
 .event-box .event-tag{ display:inline-block; }
 .event-pts{
