@@ -1141,3 +1141,115 @@ html.smooth .scroll-spacer{ display:block; }
   .event-cols{ grid-template-columns:1fr; }
   .atvc-logo img{ height:48px; }
 }
+
+/* --------------------------------------------------------------------------
+   MOBILE POLISH (phones, max-width 600px only — desktop is unchanged)
+   Compact grids, smaller gaps, tighter hero, 2-column departments/footer.
+   -------------------------------------------------------------------------- */
+@media (max-width:600px){
+  /* Header: slightly bigger logo, tighter bar */
+  .site-header{ padding:20px 5vw; }
+  .site-header.scrolled{ padding:12px 5vw; }
+  .logo{ gap:9px; }
+  .logo .pce-mark{ width:26px; }
+  .logo .vrt-mark{ height:36px; }
+  .logo .logo-text em{ font-size:16px; }
+
+  /* Hero: no big empty top, no overlapping Scroll cue */
+  .hero{ min-height:0; padding:112px 5vw 84px; }
+  .hero-scroll{ display:none; }
+  .hero-eyebrow{ font-size:10.5px; letter-spacing:.12em; gap:8px; line-height:1.6; flex-wrap:wrap; }
+  .hero-tag{ font-size:10px; letter-spacing:.22em; margin-top:14px; }
+  .hero-sub{ margin-top:26px; gap:18px; }
+  .hero-sub p{ font-size:14px; }
+  .page-hero{ min-height:0; padding:118px 5vw 64px; }
+
+  /* Section heads + spacing */
+  .sec-head{ padding:60px 5vw 28px; gap:14px; }
+  .sec-head > p{ max-width:none; font-size:13px; }
+  .sec-head h2{ font-size:clamp(30px, 8.6vw, 40px); text-wrap:balance; }
+  .hero h1, .cta h2, .recruit-inner h2{ text-wrap:balance; }
+  .sec-eyebrow{ font-size:11px; letter-spacing:.2em; margin-bottom:14px; }
+
+  /* Facts: 2 x 2 grid instead of a tall single column */
+  .stats{ padding:24px 5vw 0; }
+  .stats-grid{ grid-template-columns:repeat(2,1fr); }
+  .stat{ padding:20px 16px 22px; }
+  .stat .idx{ top:14px; right:14px; font-size:10px; }
+  .stat-num{ font-size:34px; }
+  .stat-num--text{ font-size:18px; letter-spacing:.01em; }
+  .stat-num--crest{ gap:10px; }
+  .stat-num--crest img{ width:38px; }
+  .stat .rule{ margin:14px 0 10px; }
+  .stat .lbl{ font-size:9.5px; letter-spacing:.16em; line-height:1.6; }
+
+  /* ARJUNA stage: compact box; tags sit in rows above and below the car */
+  .stage{ min-height:0; padding:34px 5vw 46px; }
+  .car-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:center; }
+  .car-wrap::before{ top:50%; bottom:auto; height:36%; transform:translate(-50%,-50%); }
+  .car-poster, .car-model{ grid-column:1 / -1; grid-row:2; aspect-ratio:4 / 3; height:auto; }
+  .car-poster{ object-fit:cover; }
+  .car-3d-btn{ grid-column:1 / -1; grid-row:4; justify-self:center; position:static; transform:none; }
+  .stat-tag{ position:static; flex-direction:row !important; text-align:left !important; white-space:nowrap; font-size:9px; gap:5px; }
+  .stat-tag b{ font-size:10px; }
+  .stat-tag .dash{ display:none; }
+  .stat-tag:nth-of-type(1){ grid-column:1; grid-row:1; justify-self:start; }
+  .stat-tag:nth-of-type(2){ grid-column:2; grid-row:1; justify-self:end; }
+  .stat-tag:nth-of-type(3){ grid-column:1; grid-row:3; justify-self:start; }
+  .stat-tag:nth-of-type(4){ grid-column:2; grid-row:3; justify-self:end; }
+
+  /* Departments: 2 columns with compact cards */
+  .dep-head{ padding:48px 0 20px; }
+  .dep-head h3{ font-size:22px; }
+  .dep-head .dep-sub{ font-size:10px; letter-spacing:.16em; }
+  .dep-grid{ grid-template-columns:repeat(2,1fr); }
+  .dep{ min-height:0; padding:16px 14px 18px; clip-path:polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+  .dep .num{ font-size:10px; }
+  .dep .ic{ width:28px; height:28px; }
+  .dep .ic svg{ width:100%; height:100%; }
+  .dep h4{ font-size:13px; margin-top:16px; }
+  .dep .k{ font-size:8.5px; letter-spacing:.12em; margin-top:4px; }
+  .dep:last-child:nth-child(odd){ grid-column:1 / -1; }
+
+  /* Recruit / events / sponsor / closing CTA */
+  .recruit{ padding:0 5vw 64px; }
+  .recruit-inner{ padding:56px 6vw; }
+  .recruit-cta{ margin-top:28px; gap:12px; }
+  .recruit-camp{ margin-top:20px; }
+  .event-card{ margin:0 5vw 64px; padding:36px 6vw; gap:28px; }
+  .event-num{ font-size:76px; margin:18px 0 6px; }
+  .event-meta{ min-width:0; }
+  .event-meta > div{ gap:12px; padding:12px 0; }
+  .event-meta dd{ font-size:12px; }
+  .sponsor-strip{ padding:0 5vw 64px; }
+  .sponsor-frame{ padding:36px 6vw; gap:22px; }
+  .cta{ min-height:0; padding:150px 5vw 64px; }
+  .cta-phoenix{ display:block; left:50%; top:26px; width:110px; opacity:.32; transform:translateX(-50%); }
+  .cta p{ font-size:14px; margin:20px 0 30px; }
+  .contact-strip{ margin-top:32px; }
+  .contact-strip a{ padding:14px 16px; gap:12px; }
+  .contact-strip .glyph{ width:28px; height:28px; font-size:13px; }
+
+  /* Footer: brand + connect full width, links in 2 columns */
+  .site-footer{ grid-template-columns:1fr 1fr; gap:30px 22px; padding:56px 5vw 28px; }
+  .footer-brand{ grid-column:1 / -1; }
+  .site-footer > .footer-col:nth-child(4){ grid-column:1 / -1; }
+  .footer-col h4{ margin-bottom:10px; }
+  .footer-col a{ padding:5px 0; }
+  .footer-bottom{ flex-direction:column; align-items:flex-start; gap:10px; font-size:11px; }
+  .footer-bottom .legal{ gap:14px; flex-wrap:wrap; }
+
+  /* Inner pages: tighter sections */
+  .achievements, .gallery-sec, .event-split{ padding:64px 5vw; }
+  .institution{ padding-top:64px; }
+  .event-atvc{ padding-top:64px; }
+  .event-box{ padding:26px 20px; }
+  .event-pts{ font-size:36px; }
+  .timeline{ margin-top:30px; }
+  .tl-item{ padding:18px 14px; gap:14px; }
+  .tl-year{ font-size:20px; min-width:4ch; }
+  .ach-phoenix{ width:170px; top:24px; right:-30px; }
+  .gallery-grid{ gap:16px; margin-top:28px; }
+  .inst-logo{ padding:14px 18px; }
+  .atvc-logo{ padding:14px 18px; }
+}
