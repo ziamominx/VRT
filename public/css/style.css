@@ -780,9 +780,9 @@ section{ position:relative; }
 .footer-col a{
   display:block; font-size:13px; color:var(--off); opacity:0.72;
   padding:6px 0;
-  transition:opacity .2s ease, color .2s ease, padding-left .2s var(--ease-fast);
+  transition:opacity .2s ease, color .2s ease, transform .2s var(--ease-fast);
 }
-.footer-col a:hover{ opacity:1; color:var(--accent); padding-left:8px; }
+.footer-col a:hover{ opacity:1; color:var(--accent); transform:translateX(8px); }
 .footer-bottom{
   grid-column:1 / -1;
   display:flex; justify-content:space-between; align-items:center;
@@ -882,7 +882,7 @@ section{ position:relative; }
   margin-top:44px;
 }
 .contact-strip a{
-  flex:1; min-width:240px;
+  flex:1 1 340px; min-width:0;
   display:flex; align-items:center; gap:14px;
   padding:18px 26px;
   border-right:1px solid var(--line);
@@ -898,6 +898,9 @@ section{ position:relative; }
 }
 .contact-strip .lbl{ display:block; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); }
 .contact-strip .val{ display:block; font-size:14px; letter-spacing:.04em; margin-top:4px; color:var(--off); overflow-wrap:anywhere; }
+@media (max-width:480px){
+  .contact-strip .val{ font-size:13px; letter-spacing:.02em; }
+}
 
 /* Vanguard atmosphere: distressed headline grit, corner brackets, streaks */
 .grit{ position:relative; }
